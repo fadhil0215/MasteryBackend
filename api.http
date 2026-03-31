@@ -1,0 +1,98 @@
+### MK3-Mastery API - REST Client
+### Base URL
+@baseUrl = http://127.0.0.1:8000/api
+@token = 
+
+### ========== AUTH ENDPOINTS ==========
+
+### 1. Register - Create New User
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 2. Login - Get Auth Token
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 3. Logout - Invalidate Token
+POST {{baseUrl}}/logout
+Authorization: Bearer {{token}}
+
+### ========== CATEGORY ENDPOINTS ==========
+
+### 4. GET All Categories (Public)
+GET {{baseUrl}}/categories
+
+### 5. GET Category by ID (Public)
+GET {{baseUrl}}/categories/1
+
+### 6. CREATE Category (Protected - Need Auth)
+POST {{baseUrl}}/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Electronics"
+}
+
+### 7. UPDATE Category (Protected - Need Auth)
+PUT {{baseUrl}}/categories/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Elektronik Updated"
+}
+
+### 8. DELETE Category (Protected - Need Auth)
+DELETE {{baseUrl}}/categories/1
+Authorization: Bearer {{token}}
+
+### ========== PRODUCT ENDPOINTS ==========
+
+### 9. GET All Products (Public)
+GET {{baseUrl}}/products
+
+### 10. GET All Products with Search (Public)
+GET {{baseUrl}}/products?name=laptop
+
+### 11. GET Product by ID (Public)
+GET {{baseUrl}}/products/1
+
+### 12. CREATE Product (Protected - Need Auth)
+POST {{baseUrl}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "category_id": 1,
+  "name": "Laptop HP",
+  "description": "Laptop gaming dengan spesifikasi tinggi",
+  "price": 8500000,
+  "stock": 10
+}
+
+### 13. UPDATE Product (Protected - Need Auth)
+PUT {{baseUrl}}/products/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Laptop HP Updated",
+  "price": 9000000,
+  "stock": 15
+}
+
+### 14. DELETE Product (Protected - Need Auth)
+DELETE {{baseUrl}}/products/1
+Authorization: Bearer {{token}}

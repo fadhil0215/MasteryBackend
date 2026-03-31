@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "name": "MK3-Mastery API - Thunder Client",
+  "env": [
+    { "name": "base_url", "value": "http://127.0.0.1:8000" },
+    { "name": "token", "value": "" }
+  ],
+  "requests": [
+    {
+      "name": "Register",
+      "method": "POST",
+      "url": "{{base_url}}/api/register",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": { "mode": "raw", "raw": "{\"name\":\"Teacher\",\"email\":\"teacher@example.com\",\"password\":\"secret123\"}" }
+    },
+    {
+      "name": "Login",
+      "method": "POST",
+      "url": "{{base_url}}/api/login",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": { "mode": "raw", "raw": "{\"email\":\"teacher@example.com\",\"password\":\"secret123\"}" }
+    },
+    {
+      "name": "Get Categories",
+      "method": "GET",
+      "url": "{{base_url}}/api/categories"
+    },
+    {
+      "name": "Create Category (protected)",
+      "method": "POST",
+      "url": "{{base_url}}/api/categories",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" },
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": { "mode": "raw", "raw": "{\"name\":\"Elektronik\"}" }
+    },
+    {
+      "name": "Get Products",
+      "method": "GET",
+      "url": "{{base_url}}/api/products"
+    },
+    {
+      "name": "Create Product (protected, form-data)",
+      "method": "POST",
+      "url": "{{base_url}}/api/products",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "body": {
+        "mode": "formdata",
+        "formdata": [
+          { "key": "category_id", "value": "1", "type": "text" },
+          { "key": "name", "value": "Kamera", "type": "text" },
+          { "key": "price", "value": "1500000", "type": "text" },
+          { "key": "stock", "value": "10", "type": "text" },
+          { "key": "description", "value": "Contoh produk", "type": "text" },
+          { "key": "image", "type": "file", "src": "" }
+        ]
+      }
+    }
+  ]
+}
